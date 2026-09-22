@@ -116,7 +116,7 @@ void Store::receiveBulk(shared_ptr<Shipment> s){
 void Store::receiveDirect(shared_ptr<Shipment> s, string bin_id){
     auto it = find_if(bins.begin(), bins.end(), [&bin_id](auto& b){return b->getId() == bin_id;});
     if (it == bins.end()){
-        cout << "Error: Bin " << bin_id << "does not exist\n";
+        cout << "Error: Bin " << bin_id << " does not exist\n";
         return;
     }
 
