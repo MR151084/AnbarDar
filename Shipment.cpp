@@ -14,3 +14,27 @@ double Shipment::getFreshness() {return freshness;}
 double Shipment::getBaseDecayRate() {return base_decay_rate;}
 
 bool Shipment::isSpoiled() {return freshness <= 0;}
+
+void Shipment::decayInQueue() {
+    freshness = max(freshness - 2.0 * base_decay_rate, 0.0);
+}
+
+void Shipment::decayInBin(double bin_modifier) {
+    if (isSpoiled())
+        return;
+    
+    double rate;
+
+    if (category == CATEGORY::regular) {
+        rate = base_decay_rate * bin_modifier;
+    }
+    else if (category == CATEGORY::organic) {
+        rate = base_decay_rate * bin_modifier;
+        rate = freshness > 50 ? rate : 2 * rate;
+    }
+    else {
+        rate = base_decay_rate;
+    }
+    
+    freshness = max(freshness - rate, 0.0);
+}
