@@ -16,5 +16,18 @@ namespace COMMANDS {
 }
 
 int main(){
-    
+        Store sys;
+    string line;
+    while(getline(cin, line)){
+        string command;
+        istringstream iss(line);
+        iss >> command;
+
+        if (command == COMMANDS::create_bin){
+            double capacity;
+            string bin_id, bin_type;
+            iss >> bin_id >> capacity >> bin_type;
+            sys.createBin(bin_id, capacity, bin_type);
+        }
+    }
 }
