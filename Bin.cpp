@@ -49,3 +49,27 @@ bool Bin::canReceive(shared_ptr<Shipment>& s) {
 
     return true;
 }
+
+void Bin::addShipment(shared_ptr<Shipment> s) {shipments.push_back(s);}
+
+void Bin::tick() {
+    for (auto& s : shipments){
+        s->decayInBin(getModifier());
+    }
+}
+
+vector<shared_ptr<Shipment>> Bin::removeSpoiled(){
+    vector<shared_ptr<Shipment>> spoiled;
+    auto it = shipments.begin();
+    while (it != shipments.end()){
+
+        if ((*it)->isSpoiled()){
+            spoiled.push_back(*it);
+            it = shipments.erase(it);
+        }
+        else {
+            it++;
+        }   
+    }
+    return spoiled;
+}
