@@ -53,3 +53,17 @@ void Store::createBin(string bin_id, double capacity, string bin_type){
     cout << "Success: Storage bin " << bin_id << " created successfully\n";
     return;
 }
+
+void Store::processQueue(){
+    auto wit = waiting.begin();
+    while (wit != waiting.end()){
+        auto s = *wit;
+        auto best = findBestBin(s);
+        if (best != nullptr) {
+            best->addShipment(s);
+            wit = waiting.erase(wit);
+        }
+        else
+            wit++;
+    }
+}
