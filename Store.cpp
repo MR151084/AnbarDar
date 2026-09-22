@@ -29,6 +29,8 @@ shared_ptr<Bin> Store::findBestBin(shared_ptr<Shipment> s){
             
             if (b->getType() == BIN_TYPE::dedicated && best->getType() != BIN_TYPE::dedicated)
                 best = b;
+            else if (best->getType() == BIN_TYPE::dedicated && b->getType() != BIN_TYPE::dedicated)
+                continue;
             else if (getNumId(best->getId()) > getNumId(b->getId()))
                 best = b;
         }
