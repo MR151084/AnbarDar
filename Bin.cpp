@@ -26,3 +26,26 @@ double Bin::getUsedCapacity() {
 }
 
 double Bin::getRemainingCapacity() {return capacity - getUsedCapacity();}
+
+bool Bin::canReceive(shared_ptr<Shipment>& s) {
+    if (getRemainingCapacity() < s->getQuantity())
+        return false;
+    
+    if (type == BIN_TYPE::dedicated && (! shipments.empty())){
+        if (shipments[0]->getProductName() != s->getProductName())
+            return false;
+    }
+
+    if (s->getCategory() == CATEGORY::organic && type == BIN_TYPE::standard)
+        return false;
+
+    for (auto& in : shipments) {
+        if ((in->getCategory() == CATEGORY::greenhouse && s->getCategory() == CATEGORY::regular) ||
+            (in->getCategory() == CATEGORY::regular && s->getCategory() == CATEGORY::greenhouse)){
+            
+            return false;
+        }
+    }
+
+    return true;
+}
