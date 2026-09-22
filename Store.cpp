@@ -99,3 +99,16 @@ void Store::receive(istringstream& iss){
         receiveBulk(s);
     }
 }
+
+void Store::receiveBulk(shared_ptr<Shipment> s){
+    all_shipments.push_back(s);
+    auto best = findBestBin(s);
+    if (best != nullptr){
+        best->addShipment(s);
+        cout << "Success: Shipment " << s->getId() << " stored in bin " << best->getId() << "\n";
+    }
+    else {
+        waiting.push_back(s);
+        cout << "Success: Shipment " << s->getId() << " added to waiting queue\n";
+    }
+}
