@@ -162,3 +162,30 @@ void Store::tick(int units){
 
     cout << "Success: Time advanced by " << units << " units\n";
 }
+
+void Store::checkSpoilage(){
+    bool found = false;
+    sort(bins.begin(), bins.end(), [this](shared_ptr<Bin>& a, shared_ptr<Bin>& b)
+        {return getNumId(a->getId()) < getNumId(b->getId());});
+
+    ostringstream oss;
+    for (auto& b : bins){
+        auto spoiled = b->removeSpoiled();
+        if (!spoiled.empty()) {
+            found = true;
+            for (auto& s : spoiled) {
+                oss << "- Bin " << b->getId() << ": Shipment " << s->getId()
+                    << " (" << s->getProductName() << ", " << s->getQuantity() << " units)\n";
+            }
+        }
+    }
+
+    if (!found) {
+        cout << "No spoiled product found.\n";
+    }
+    else {
+        cout << "Spoiled shipments removed:\n";
+        cout << oss.str();
+    }
+
+}
