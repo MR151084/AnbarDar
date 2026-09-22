@@ -112,3 +112,31 @@ void Store::receiveBulk(shared_ptr<Shipment> s){
         cout << "Success: Shipment " << s->getId() << " added to waiting queue\n";
     }
 }
+
+void Store::receiveDirect(shared_ptr<Shipment> s, string bin_id){
+    auto it = find_if(bins.begin(), bins.end(), [&bin_id](auto& b){return b->getId() == bin_id;});
+    if (it == bins.end()){
+        cout << "Error: Bin " << bin_id << "does not exist\n";
+        return;
+    }
+
+    auto bin = *it;
+
+    if (bin->getRemainingCapacity() < s->getQuantity()){
+        cout << "Error: Bin capacity exceeded\n";
+        return;
+    }
+    
+    auto shipments = bin->getShipments();
+    if (bin->getType() == BIN_TYPE::dedicated && (!shipments.empty())){
+        if (shipments[0]->getProductName() != s->getProductName()) {
+            cout << "Error: Incompatible product type for dedicated bin\n";
+            return;
+        }
+    }
+
+    bin->addShipment(s);
+    all_shipments.push_back(s);
+    cout << "Success: Shipment " << s->getId() << " stored in bin " << bin_id << "\n";
+    return;
+}
