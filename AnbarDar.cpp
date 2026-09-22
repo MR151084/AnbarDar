@@ -29,5 +29,17 @@ int main(){
             iss >> bin_id >> capacity >> bin_type;
             sys.createBin(bin_id, capacity, bin_type);
         }
+        else if (command == COMMANDS::receive_shipment){
+            sys.receive(iss);
+        }
+        else if (command == COMMANDS::tick){
+            int units;
+            iss >> units;
+            sys.tick(units);
+        }
+        else if (command == COMMANDS::check_spoilage){
+            sys.checkSpoilage();
+        }
     }
+    return 0;
 }
