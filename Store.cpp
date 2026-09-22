@@ -140,3 +140,25 @@ void Store::receiveDirect(shared_ptr<Shipment> s, string bin_id){
     cout << "Success: Shipment " << s->getId() << " stored in bin " << bin_id << "\n";
     return;
 }
+
+void Store::tick(int units){
+    if (units < 0){
+        cout << "Error: Invalid time units\n";
+        return;
+    }
+    for (int u = 0; u < units; u++){
+        for_each(bins.begin(), bins.end(), [](shared_ptr<Bin>& b){b->tick();});
+        auto wit = waiting.begin();
+        while (wit != waiting.end()){
+            (*wit)->decayInQueue();
+            if ((*wit)->isSpoiled()) {
+                wit = waiting.erase(wit);
+            }
+            else
+                wit++;
+        }
+        processQueue();
+    }
+
+    cout << "Success: Time advanced by " << units << " units\n";
+}
