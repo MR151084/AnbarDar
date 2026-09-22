@@ -67,3 +67,35 @@ void Store::processQueue(){
             wit++;
     }
 }
+
+void Store::receive(istringstream& iss){
+    string shipment_id, delivery_type, bin_id, product_name, category;
+    double quantity, freshness, decay_rate;
+    iss >> shipment_id >> delivery_type;
+    if (delivery_type == DELIVERY_TYPE::direct){
+        iss >> bin_id;
+    }
+    iss >> product_name >> category >> quantity >> freshness >> decay_rate;
+    
+    if (shipmentExists(shipment_id)){
+        cout << "Error: A shipment with this ID already exists\n";
+        return;
+    }
+    if (category != CATEGORY::regular && category != CATEGORY::organic && category != CATEGORY::greenhouse){
+        cout << "Error: Invalid product category\n";
+        return;
+    }
+    if (freshness < 1 || freshness > 100 || decay_rate <= 0 || quantity <= 0){
+        cout << "Error: Invalid shipment parameters\n";
+        return;
+    }
+    shared_ptr<Shipment> s = make_shared<Shipment>(shipment_id, delivery_type, product_name, category,
+                                                    quantity, freshness, decay_rate);
+
+    if (delivery_type == DELIVERY_TYPE::direct){
+        receiveDirect(s, bin_id);
+    }
+    else {
+        receiveBulk(s);
+    }
+}
