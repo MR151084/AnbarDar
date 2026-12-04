@@ -1,0 +1,23 @@
+create_bin B1 10 standard
+create_bin B2 10 cold_storage
+create_bin B3 6 dedicated
+create_bin B1 5 standard
+create_bin B4 5 fridge
+create_bin B5 0 standard
+receive_shipment S1 BULK apple regular 4 100 2
+receive_shipment S2 BULK milk organic 4 40 3
+receive_shipment S3 DIRECT B3 rice regular 5 90 1
+receive_shipment S4 DIRECT B3 apple regular 1 90 1
+receive_shipment S5 DIRECT B9 rice regular 1 90 1
+receive_shipment S1 BULK apple regular 1 90 1
+receive_shipment S6 BULK pepper greenhouse 3 80 4
+receive_shipment S7 BULK corn regular 20 80 4
+receive_shipment S8 BULK corn junk 1 80 4
+receive_shipment S9 BULK corn regular 1 0 4
+receive_shipment S10 BULK fish regular 1 50 30
+tick 3
+check_spoilage
+tick 10
+check_spoilage
+tick -1
+check_spoilage

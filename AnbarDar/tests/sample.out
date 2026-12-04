@@ -1,0 +1,24 @@
+Success: Storage bin B1 created successfully
+Success: Storage bin B2 created successfully
+Success: Storage bin B3 created successfully
+Error: A bin with this ID already exists
+Error: Invalid bin type
+Error: Invalid capacity
+Success: Shipment S1 stored in bin B3
+Success: Shipment S2 stored in bin B2
+Error: Bin capacity exceeded
+Success: Shipment S4 stored in bin B3
+Error: Bin B9 does not exist
+Error: A shipment with this ID already exists
+Success: Shipment S6 stored in bin B1
+Success: Shipment S7 added to waiting queue
+Error: Invalid product category
+Error: Invalid shipment parameters
+Success: Shipment S10 stored in bin B2
+Success: Time advanced by 3 units
+No spoiled product found.
+Success: Time advanced by 10 units
+Spoiled shipments removed:
+- Bin B2: Shipment S10 (fish, 1 units)
+Error: Invalid time units
+No spoiled product found.
